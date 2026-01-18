@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__shadcnVue__search_items_in_registries",
+      "mcp__shadcnVue__list_items_in_registries",
+      "mcp__shadcnVue__get_project_registries",
+      "mcp__shadcnVue__view_items_in_registries",
+      "mcp__shadcnVue__get_item_examples_from_registries",
+      "mcp__shadcnVue__get_add_command_for_items",
+      "Bash(npx shadcn-vue@latest init:*)",
+      "Bash(npm install:*)",
+      "Bash(npx shadcn-vue@latest add:*)",
+      "Bash(npm run build:*)",
+      "Bash(timeout 5 npm run dev:*)",
+      "Bash(npm run type-check:*)",
+      "Bash(cat:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "shadcnVue"
+  ]
+}
