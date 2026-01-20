@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
+import { Input, LocalizedNumberInput } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import {
@@ -25,27 +25,18 @@ const name = computed({
 })
 
 const age = computed({
-  get: () => patientData.value.age?.toString() ?? '',
-  set: (value: string) => {
-    const num = value === '' ? null : parseInt(value, 10)
-    store.updatePatientData({ age: num && !isNaN(num) ? num : null })
-  },
+  get: () => patientData.value.age,
+  set: (value: number | null) => store.updatePatientData({ age: value }),
 })
 
 const weight = computed({
-  get: () => patientData.value.weight?.toString() ?? '',
-  set: (value: string) => {
-    const num = value === '' ? null : parseFloat(value)
-    store.updatePatientData({ weight: num && !isNaN(num) ? num : null })
-  },
+  get: () => patientData.value.weight,
+  set: (value: number | null) => store.updatePatientData({ weight: value }),
 })
 
 const height = computed({
-  get: () => patientData.value.height?.toString() ?? '',
-  set: (value: string) => {
-    const num = value === '' ? null : parseFloat(value)
-    store.updatePatientData({ height: num && !isNaN(num) ? num : null })
-  },
+  get: () => patientData.value.height,
+  set: (value: number | null) => store.updatePatientData({ height: value }),
 })
 
 const gender = computed({
@@ -78,7 +69,14 @@ const ppmFormula = computed({
       <div class="grid grid-cols-2 gap-4">
         <div class="space-y-2">
           <Label for="age">Wiek (lata)</Label>
-          <Input id="age" v-model="age" type="number" min="1" max="120" placeholder="30" />
+          <LocalizedNumberInput
+            id="age"
+            v-model="age"
+            :min="1"
+            :max="120"
+            :decimals="0"
+            placeholder="30"
+          />
         </div>
         <div class="space-y-2">
           <Label>Plec</Label>
@@ -98,25 +96,23 @@ const ppmFormula = computed({
       <div class="grid grid-cols-2 gap-4">
         <div class="space-y-2">
           <Label for="weight">Masa ciala (kg)</Label>
-          <Input
+          <LocalizedNumberInput
             id="weight"
             v-model="weight"
-            type="number"
-            min="1"
-            max="500"
-            step="0.1"
+            :min="1"
+            :max="500"
+            :decimals="1"
             placeholder="60"
           />
         </div>
         <div class="space-y-2">
           <Label for="height">Wzrost (cm)</Label>
-          <Input
+          <LocalizedNumberInput
             id="height"
             v-model="height"
-            type="number"
-            min="50"
-            max="250"
-            step="1"
+            :min="50"
+            :max="250"
+            :decimals="0"
             placeholder="165"
           />
         </div>

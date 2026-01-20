@@ -2,6 +2,7 @@ import { computed, ref } from "vue";
 import { storeToRefs } from "pinia";
 import { useCalculatorStore } from "@/stores/calculator";
 import { PAL_OPTIONS } from "@/constants";
+import { formatPolishDisplay } from "@/lib/numberFormat";
 
 export function useReportGenerator() {
   const store = useCalculatorStore();
@@ -35,17 +36,17 @@ export function useReportGenerator() {
       lines.push(`Pacjent: ${patientData.value.name}`);
     }
     lines.push(`Plec: ${genderLabel.value}`);
-    lines.push(`Wiek: ${patientData.value.age} lat`);
-    lines.push(`Masa ciala: ${patientData.value.weight} kg`);
-    lines.push(`Wzrost: ${patientData.value.height} cm`);
+    lines.push(`Wiek: ${formatPolishDisplay(patientData.value.age, 0)} lat`);
+    lines.push(`Masa ciala: ${formatPolishDisplay(patientData.value.weight, 1)} kg`);
+    lines.push(`Wzrost: ${formatPolishDisplay(patientData.value.height, 0)} cm`);
     lines.push("");
 
-    lines.push(`BMI: ${bmiResult.value.value} kg/m2`);
+    lines.push(`BMI: ${formatPolishDisplay(bmiResult.value.value, 1)} kg/m2`);
     lines.push(`Kategoria: ${bmiResult.value.categoryLabel}`);
     lines.push("");
 
     if (ibwResult.value) {
-      lines.push(`Nalezna masa ciala (Devine): ${ibwResult.value.devine} kg`);
+      lines.push(`Nalezna masa ciala (Devine): ${formatPolishDisplay(ibwResult.value.devine, 1)} kg`);
       lines.push("");
     }
 
@@ -54,28 +55,28 @@ export function useReportGenerator() {
 
     lines.push(`Wzor: ${formulaLabel.value}`);
     lines.push(`PAL: ${palLabel.value}`);
-    lines.push(`PPM: ${energyResult.value.ppm} kcal`);
-    lines.push(`CPM: ${energyResult.value.cpm} kcal`);
+    lines.push(`PPM: ${formatPolishDisplay(energyResult.value.ppm, 0)} kcal`);
+    lines.push(`CPM: ${formatPolishDisplay(energyResult.value.cpm, 0)} kcal`);
 
     if (energyAdjustment.value.type !== "none") {
       const adjustmentLabel = energyAdjustment.value.type === "deficit" ? "Deficyt" : "Nadwyzka";
-      lines.push(`${adjustmentLabel}: ${energyAdjustment.value.kcal} kcal`);
+      lines.push(`${adjustmentLabel}: ${formatPolishDisplay(energyAdjustment.value.kcal, 0)} kcal`);
     }
-    lines.push(`Docelowe zapotrzebowanie: ${energyResult.value.adjustedEnergy} kcal`);
+    lines.push(`Docelowe zapotrzebowanie: ${formatPolishDisplay(energyResult.value.adjustedEnergy, 0)} kcal`);
     lines.push("");
 
     lines.push(
-      `Bialko: ${macroResult.value.proteinGrams}g (${macroResult.value.proteinKcal} kcal, ${macroResult.value.proteinPercent}%)`,
+      `Bialko: ${formatPolishDisplay(macroResult.value.proteinGrams, 0)}g (${formatPolishDisplay(macroResult.value.proteinKcal, 0)} kcal, ${formatPolishDisplay(macroResult.value.proteinPercent, 0)}%)`,
     );
     lines.push(
-      `Tluszcze: ${macroResult.value.fatGrams}g (${macroResult.value.fatKcal} kcal, ${macroResult.value.fatPercent}%)`,
+      `Tluszcze: ${formatPolishDisplay(macroResult.value.fatGrams, 0)}g (${formatPolishDisplay(macroResult.value.fatKcal, 0)} kcal, ${formatPolishDisplay(macroResult.value.fatPercent, 0)}%)`,
     );
     lines.push(
-      `Weglowodany: ${macroResult.value.carbGrams}g (${macroResult.value.carbKcal} kcal, ${macroResult.value.carbPercent}%)`,
+      `Weglowodany: ${formatPolishDisplay(macroResult.value.carbGrams, 0)}g (${formatPolishDisplay(macroResult.value.carbKcal, 0)} kcal, ${formatPolishDisplay(macroResult.value.carbPercent, 0)}%)`,
     );
-    lines.push(`Blonnik: min. ${macroResult.value.fiberGrams}g`);
+    lines.push(`Blonnik: min. ${formatPolishDisplay(macroResult.value.fiberGrams, 0)}g`);
     lines.push("");
-    lines.push(`Suma energii z makroskladnikow: ${macroResult.value.totalKcal} kcal`);
+    lines.push(`Suma energii z makroskladnikow: ${formatPolishDisplay(macroResult.value.totalKcal, 0)} kcal`);
     lines.push("");
 
     return lines.join("\n");

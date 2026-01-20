@@ -11,6 +11,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { useCalculatorStore } from '@/stores/calculator'
+import { formatPolishDisplay } from '@/lib/numberFormat'
 import { Info } from 'lucide-vue-next'
 
 const store = useCalculatorStore()
@@ -30,6 +31,20 @@ const differenceLabel = computed(() => {
   if (Math.abs(diff) <= 5) return 'W normie'
   if (diff > 0) return 'Powyżej normy'
   return 'Poniżej normy'
+})
+
+const formattedDifference = computed(() => {
+  if (!ibwResult.value) return ''
+  const diff = ibwResult.value.difference
+  const sign = diff > 0 ? '+' : ''
+  return sign + formatPolishDisplay(diff, 1)
+})
+
+const formattedDifferencePercent = computed(() => {
+  if (!ibwResult.value) return ''
+  const diffPercent = ibwResult.value.differencePercent
+  const sign = diffPercent > 0 ? '+' : ''
+  return sign + formatPolishDisplay(diffPercent, 0)
 })
 </script>
 
@@ -58,7 +73,7 @@ const differenceLabel = computed(() => {
                 </Tooltip>
               </TooltipProvider>
             </div>
-            <span class="font-semibold">{{ ibwResult.broca }} kg</span>
+            <span class="font-semibold">{{ formatPolishDisplay(ibwResult.broca, 1) }} kg</span>
           </div>
 
           <div class="flex items-center justify-between">
@@ -77,7 +92,7 @@ const differenceLabel = computed(() => {
                 </Tooltip>
               </TooltipProvider>
             </div>
-            <span class="font-semibold">{{ ibwResult.devine }} kg</span>
+            <span class="font-semibold">{{ formatPolishDisplay(ibwResult.devine, 1) }} kg</span>
           </div>
 
           <div class="flex items-center justify-between">
@@ -97,7 +112,7 @@ const differenceLabel = computed(() => {
               </TooltipProvider>
             </div>
             <span class="font-semibold"
-              >{{ ibwResult.bmiRange.min }} - {{ ibwResult.bmiRange.max }} kg</span
+              >{{ formatPolishDisplay(ibwResult.bmiRange.min, 1) }} - {{ formatPolishDisplay(ibwResult.bmiRange.max, 1) }} kg</span
             >
           </div>
         </div>
@@ -109,11 +124,10 @@ const differenceLabel = computed(() => {
             <span class="text-sm font-medium">Różnica od normy:</span>
             <div class="flex items-center gap-2">
               <span class="font-semibold">
-                {{ ibwResult.difference > 0 ? '+' : '' }}{{ ibwResult.difference }} kg
+                {{ formattedDifference }} kg
               </span>
               <span class="text-sm text-muted-foreground">
-                ({{ ibwResult.differencePercent > 0 ? '+' : ''
-                }}{{ ibwResult.differencePercent }}%)
+                ({{ formattedDifferencePercent }}%)
               </span>
             </div>
           </div>

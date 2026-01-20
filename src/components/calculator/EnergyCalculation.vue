@@ -2,11 +2,12 @@
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
+import { LocalizedNumberInput } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Separator } from '@/components/ui/separator'
 import { useCalculatorStore } from '@/stores/calculator'
+import { formatPolishDisplay } from '@/lib/numberFormat'
 import type { EnergyAdjustment } from '@/types'
 
 const store = useCalculatorStore()
@@ -20,12 +21,11 @@ const adjustmentType = computed({
 })
 
 const adjustmentKcal = computed({
-  get: () => energyAdjustment.value.kcal.toString(),
-  set: (value: string) => {
-    const num = parseInt(value, 10)
+  get: () => energyAdjustment.value.kcal,
+  set: (value: number | null) => {
     store.setEnergyAdjustment({
       type: energyAdjustment.value.type,
-      kcal: isNaN(num) ? 0 : Math.max(0, num),
+      kcal: value !== null ? Math.max(0, value) : 0,
     })
   },
 })
@@ -45,11 +45,11 @@ const formulaLabel = computed(() => {
         <div class="grid grid-cols-2 gap-4">
           <div class="rounded-lg bg-muted p-3">
             <div class="text-sm text-muted-foreground">PPM ({{ formulaLabel }})</div>
-            <div class="text-2xl font-bold">{{ energyResult.ppm }} kcal</div>
+            <div class="text-2xl font-bold">{{ formatPolishDisplay(energyResult.ppm, 0) }} kcal</div>
           </div>
           <div class="rounded-lg bg-muted p-3">
             <div class="text-sm text-muted-foreground">CPM (PPM x PAL)</div>
-            <div class="text-2xl font-bold">{{ energyResult.cpm }} kcal</div>
+            <div class="text-2xl font-bold">{{ formatPolishDisplay(energyResult.cpm, 0) }} kcal</div>
           </div>
         </div>
 
@@ -73,12 +73,11 @@ const formulaLabel = computed(() => {
           </RadioGroup>
 
           <div v-if="adjustmentType !== 'none'" class="flex items-center gap-2">
-            <Input
+            <LocalizedNumberInput
               v-model="adjustmentKcal"
-              type="number"
-              min="0"
-              max="2000"
-              step="50"
+              :min="0"
+              :max="2000"
+              :decimals="0"
               class="w-32"
             />
             <span class="text-muted-foreground">kcal</span>
@@ -89,9 +88,9 @@ const formulaLabel = computed(() => {
 
         <div class="rounded-lg bg-primary/10 p-4">
           <div class="text-sm text-muted-foreground">Docelowe zapotrzebowanie</div>
-          <div class="text-3xl font-bold text-primary">{{ energyResult.adjustedEnergy }} kcal</div>
+          <div class="text-3xl font-bold text-primary">{{ formatPolishDisplay(energyResult.adjustedEnergy, 0) }} kcal</div>
           <div v-if="adjustmentType !== 'none'" class="text-sm text-muted-foreground">
-            {{ adjustmentType === 'deficit' ? 'Deficyt' : 'Nadwyzka' }}: {{ energyAdjustment.kcal }} kcal
+            {{ adjustmentType === 'deficit' ? 'Deficyt' : 'Nadwyzka' }}: {{ formatPolishDisplay(energyAdjustment.kcal, 0) }} kcal
           </div>
         </div>
       </div>
