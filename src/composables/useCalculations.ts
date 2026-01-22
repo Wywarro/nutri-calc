@@ -6,6 +6,7 @@ import type {
   MacroConfig,
   MacroResult,
   IdealBodyWeightResult,
+  WaterResult,
 } from '@/types'
 import { BMI_THRESHOLDS, KCAL_PER_GRAM } from '@/constants'
 
@@ -161,11 +162,33 @@ export function useCalculations() {
     }
   }
 
+  function calculateWaterIntake(cpm: number): WaterResult {
+    // 1 ml H2O / 1 kcal CPM
+    const total = cpm
+
+    // 80% z napojów, zaokrąglone do 50 ml
+    const fluids = Math.round((total * 0.8) / 50) * 50
+
+    // 20% z pokarmów, zaokrąglone do 50 ml
+    const food = Math.round((total * 0.2) / 50) * 50
+
+    // Liczba szklanek (250 ml)
+    const glasses = Math.round((fluids / 250) * 10) / 10
+
+    return {
+      total,
+      fluids,
+      food,
+      glasses,
+    }
+  }
+
   return {
     calculateBmi,
     calculatePpm,
     calculateCpm,
     calculateMacros,
     calculateIdealBodyWeight,
+    calculateWaterIntake,
   }
 }

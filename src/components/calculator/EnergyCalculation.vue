@@ -11,7 +11,7 @@ import { formatPolishDisplay } from '@/lib/numberFormat'
 import type { EnergyAdjustment } from '@/types'
 
 const store = useCalculatorStore()
-const { energyResult, energyAdjustment, patientData } = storeToRefs(store)
+const { energyResult, energyAdjustment, patientData, waterResult } = storeToRefs(store)
 
 const adjustmentType = computed({
   get: () => energyAdjustment.value.type,
@@ -91,6 +91,26 @@ const formulaLabel = computed(() => {
           <div class="text-3xl font-bold text-primary">{{ formatPolishDisplay(energyResult.adjustedEnergy, 0) }} kcal</div>
           <div v-if="adjustmentType !== 'none'" class="text-sm text-muted-foreground">
             {{ adjustmentType === 'deficit' ? 'Deficyt' : 'Nadwyzka' }}: {{ formatPolishDisplay(energyAdjustment.kcal, 0) }} kcal
+          </div>
+        </div>
+
+        <Separator />
+
+        <div v-if="waterResult" class="space-y-3">
+          <div class="text-sm font-medium">Zapotrzebowanie na wode (1 ml/kcal CPM)</div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-lg bg-blue-500/10 p-3">
+              <div class="text-sm text-muted-foreground">Napoje (80%)</div>
+              <div class="text-2xl font-bold text-blue-600">{{ formatPolishDisplay(waterResult.fluids, 0) }} ml</div>
+              <div class="text-sm text-muted-foreground">{{ formatPolishDisplay(waterResult.glasses, 1) }} szklanek</div>
+            </div>
+            <div class="rounded-lg bg-muted p-3">
+              <div class="text-sm text-muted-foreground">Z pokarmow (20%)</div>
+              <div class="text-2xl font-bold">{{ formatPolishDisplay(waterResult.food, 0) }} ml</div>
+            </div>
+          </div>
+          <div class="text-xs text-muted-foreground">
+            Lacznie: {{ formatPolishDisplay(waterResult.total, 0) }} ml (szklanka = 250 ml)
           </div>
         </div>
       </div>

@@ -85,3 +85,10 @@ export interface IdealBodyWeightResult {
   difference: number
   differencePercent: number
 }
+
+export interface WaterResult {
+  total: number
+  fluids: number
+  food: number
+  glasses: number
+}

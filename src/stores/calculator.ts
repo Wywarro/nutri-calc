@@ -8,13 +8,20 @@ import type {
   MacroResult,
   EnergyAdjustment,
   IdealBodyWeightResult,
+  WaterResult,
 } from '@/types'
 import { DEFAULT_PATIENT_DATA, DEFAULT_MACRO_CONFIG } from '@/constants'
 import { useCalculations } from '@/composables/useCalculations'
 
 export const useCalculatorStore = defineStore('calculator', () => {
-  const { calculateBmi, calculatePpm, calculateCpm, calculateMacros, calculateIdealBodyWeight } =
-    useCalculations()
+  const {
+    calculateBmi,
+    calculatePpm,
+    calculateCpm,
+    calculateMacros,
+    calculateIdealBodyWeight,
+    calculateWaterIntake,
+  } = useCalculations()
 
   const patientData = ref<PatientData>({ ...DEFAULT_PATIENT_DATA })
   const macroConfig = ref<MacroConfig>({ ...DEFAULT_MACRO_CONFIG })
@@ -83,6 +90,13 @@ export const useCalculatorStore = defineStore('calculator', () => {
     )
   })
 
+  const waterResult = computed<WaterResult | null>(() => {
+    if (!energyResult.value) {
+      return null
+    }
+    return calculateWaterIntake(energyResult.value.cpm)
+  })
+
   function updatePatientData(data: Partial<PatientData>) {
     patientData.value = { ...patientData.value, ...data }
   }
@@ -110,6 +124,7 @@ export const useCalculatorStore = defineStore('calculator', () => {
     ibwResult,
     energyResult,
     macroResult,
+    waterResult,
     updatePatientData,
     updateMacroConfig,
     setEnergyAdjustment,

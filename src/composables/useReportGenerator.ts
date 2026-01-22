@@ -6,7 +6,7 @@ import { formatPolishDisplay } from "@/lib/numberFormat";
 
 export function useReportGenerator() {
   const store = useCalculatorStore();
-  const { patientData, bmiResult, ibwResult, energyResult, energyAdjustment, macroResult, macroConfig } =
+  const { patientData, bmiResult, ibwResult, energyResult, energyAdjustment, macroResult, macroConfig, waterResult } =
     storeToRefs(store);
 
   const copyStatus = ref<"idle" | "success" | "error">("idle");
@@ -78,6 +78,14 @@ export function useReportGenerator() {
     lines.push("");
     lines.push(`Suma energii z makroskladnikow: ${formatPolishDisplay(macroResult.value.totalKcal, 0)} kcal`);
     lines.push("");
+
+    if (waterResult.value) {
+      lines.push(`ZAPOTRZEBOWANIE NA WODE (1 ml/kcal CPM)`);
+      lines.push(`Napoje (80%): ${formatPolishDisplay(waterResult.value.fluids, 0)} ml (~${formatPolishDisplay(waterResult.value.glasses, 1)} szklanek po 250 ml)`);
+      lines.push(`Z pokarmow (20%): ${formatPolishDisplay(waterResult.value.food, 0)} ml`);
+      lines.push(`Lacznie: ${formatPolishDisplay(waterResult.value.total, 0)} ml`);
+      lines.push("");
+    }
 
     return lines.join("\n");
   });
